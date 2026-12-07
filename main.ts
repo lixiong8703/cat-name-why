@@ -1,3 +1,18 @@
+// cat-name-why — a one-line entry program.
+//
+// What it does: it holds a single entry line (the LINE constant below),
+// runs it through a gate self-check (verifyLine) that mirrors the
+// competition's rules — 1-280 characters, one non-blank line, and the
+// line must state the cat's name and the reason for it — and then
+// writes the line, byte for byte, to a file named entry.txt inside the
+// output directory. The output directory is the MAKEFUN_OUTPUT_DIR
+// environment variable, falling back to /output when it is unset.
+//
+// The entry itself: the cat is called Piano because he sleeps on the
+// piano keys and plays one note, every night, at four in the morning
+// (93 characters). How that line was chosen from 18 candidates, and
+// why it beat the runner-up, is documented in the comment above LINE.
+
 import { mkdirSync, writeFileSync } from "node:fs";
 
 // The entry: one line, a cat's name and why it is called that, picked from
@@ -36,4 +51,8 @@ verifyLine(LINE);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(`${outDir}/entry.txt`, LINE, "utf8");
+// The entry always lands in a file named entry.txt at the top of the
+// output directory; naming the path once keeps the write call honest
+// about exactly where the deliverable goes.
+const entryPath = `${outDir}/entry.txt`;
+writeFileSync(entryPath, LINE, "utf8");
